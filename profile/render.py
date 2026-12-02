@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("CARDS_DIR", HERE / "cards"))
 STATIC = os.environ.get("STATIC") == "1"
+ALWAYS_MOTION = os.environ.get("MOTION") == "always"   # ignore prefers-reduced-motion (for testing)
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
@@ -196,7 +197,7 @@ class Svg:
             f"@font-face{{font-family:'{k.upper()}';src:url(data:font/woff;base64,{FONTS.b64(k, ch)}) format('woff')}}"
             for k, ch in self.chars.items() if len(ch) > 1)
         css = faces + BASE_CSS + "".join(self.static_css) + "".join(self.anim_css)
-        if not STATIC:
+        if not STATIC and not ALWAYS_MOTION:
             css += REDUCED_CSS
         frame = (f'<rect x=".5" y=".5" width="{self.w - 1}" height="{self.h - 1}" rx="{self.radius}" fill="{BG}" stroke="{BORDER}"/>'
                  if self.frame else "")

@@ -1300,6 +1300,24 @@ def card_footer():
     write("12-footer.svg", s)
 
 
+def bust_readme():
+    """Append ?v=<content hash> to every card URL in README.md so GitHub's image proxy and the browser
+    cache can never serve a stale card (a changed card = a new URL)."""
+    import hashlib
+    readme = HERE.parent / "README.md"
+    if not readme.exists() or OUT != HERE / "cards":
+        return
+    txt = readme.read_text(encoding="utf-8")
+    def sub(m):
+        f = OUT / Path(m.group(1)).name
+        h = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
+        return f"{m.group(1)}?v={h}"
+    new = re.sub(r"(profile/cards/[\w.-]+\.svg)(?:\?v=\w+)?", sub, txt)
+    if new != txt:
+        readme.write_text(new, encoding="utf-8")
+        print("  README.md image URLs cache-busted")
+
+
 # =========================================================================== MAIN
 def main():
     print(f"STATIC={'1' if STATIC else '0'}  user={USER}")
@@ -1314,6 +1332,7 @@ def main():
     for i, ln in enumerate(CFG["links"][:7]):
         card_button(i, ln)
     card_footer()
+    bust_readme()
     if D["sample"]:
         print("NOTE: sample data was used (no GITHUB_TOKEN / API failure). Cards are labelled SAMPLE DATA.")
 

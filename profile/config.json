@@ -1,0 +1,50 @@
+{
+  "_readme": "Edit this file, push, and the Action re-renders the cards. Anything with TODO is a placeholder I could not fill from your details.",
+  "username": "Anshkr",
+  "name": "Ansh Kumar",
+  "roles": ["Aspiring AI & ML Engineer", "Data Engineering Enthusiast", "Python Developer", "Problem Solver"],
+  "roles_TODO": "placeholder roles derived from your projects - replace with your own",
+  "college": "K.R. Mangalam University",
+  "year": "3rd year",
+  "location": "Gurgaon, India",
+  "learning": "Transformers · PySpark · RAG",
+  "learning_TODO": "placeholder derived from your projects - tell me what you are really learning",
+  "status": "open to collaborate",
+  "orbit_logos": ["python", "pytorch", "huggingface", "databricks", "apachespark", "docker", "github", "googlegemini"],
+  "stack": [
+    {"title": "// ai, ml & llm", "color": "#FF8A3D",
+     "items": ["python","pandas","numpy","scikitlearn","tensorflow","pytorch","keras","huggingface","langchain","googlegemini","jupyter","googlecolab"]},
+    {"title": "// data & backend", "color": "#FFD45C",
+     "items": ["databricks","apachespark","apacheairflow","apachekafka","mysql","postgresql","mongodb","sqlite","streamlit","fastapi","flask","django"]},
+    {"title": "// tools & web", "color": "#8FD694",
+     "items": ["woocommerce","whatsapp","docker","git","github","githubactions","linux","postman","javascript","html5","cplusplus","openjdk"]}
+  ],
+  "about": [
+    ["Hey! Who are you?", "I'm Ansh Kumar, a third-year student at K.R. Mangalam University in Gurgaon who loves turning messy problems into working software."],
+    ["What do you build?", "A marketplace for local talent, an AI agent that takes payments on WhatsApp, a city air-quality pipeline and a resume NER model."],
+    ["What are you learning right now?", "Transformers, PySpark and Delta Lake, plus retrieval-augmented generation for agents."],
+    ["What's your favourite stack?", "Python first. Then Gemini, Hugging Face, Spark and Databricks to make it scale."]
+  ],
+  "projects": [
+    {"repo": "Smart-Local-Talent", "desc": "Connects local workers like painters and drivers with the people who need them, so skilled help is one tap away.", "tech": ["python"], "lang": "Python", "url": "https://github.com/Anshkr/Smart-Local-Talent"},
+    {"repo": "ChairCare", "desc": "AI agent that takes payments over WhatsApp using RAG, Gemini AI and the WooCommerce REST API.", "tech": ["python","googlegemini","whatsapp","woocommerce"], "lang": "Python", "url": "https://github.com/Anshkr/ChairCare"},
+    {"repo": "Smart-City-Air-Quality", "desc": "Air quality and pollution intelligence on Databricks and PySpark with Bronze, Silver and Gold Delta Lake layers.", "tech": ["python","databricks","apachespark"], "lang": "Python", "url": "https://github.com/Anshkr/Smart-City-Air-Quality"},
+    {"repo": "Recruitment-NER-Transformers", "desc": "Named-entity recognition for resumes with Hugging Face Transformers, trained on XML-annotated resume data.", "tech": ["python","huggingface"], "lang": "Python", "url": "https://github.com/Anshkr/Recruitment-NER-Transformers"}
+  ],
+  "platforms": [
+    {"key": "leetcode",      "name": "LeetCode",      "slug": "leetcode",      "solved": 150, "goal": 300, "label": "problems solved", "extra": "contest rating: TODO", "sample": true},
+    {"key": "codechef",      "name": "CodeChef",      "slug": "codechef",      "solved": 100, "goal": 250, "label": "problems solved", "extra": "stars: TODO",          "sample": true},
+    {"key": "geeksforgeeks", "name": "GeeksforGeeks", "slug": "geeksforgeeks", "solved": 200, "goal": 400, "label": "problems solved", "extra": "institute rank: TODO", "sample": true},
+    {"key": "hackerrank",    "name": "HackerRank",    "slug": "hackerrank",    "solved": 120, "goal": 250, "label": "challenges solved", "extra": "badges: TODO",       "sample": true}
+  ],
+  "links": [
+    {"label": "GitHub",        "slug": "github",        "url": "https://github.com/Anshkr"},
+    {"label": "LinkedIn",      "slug": "linkedin",      "url": "https://www.linkedin.com/in/TODO-your-handle"},
+    {"label": "Email",         "slug": "gmail",         "url": "mailto:TODO@example.com"},
+    {"label": "LeetCode",      "slug": "leetcode",      "url": "https://leetcode.com/u/TODO"},
+    {"label": "CodeChef",      "slug": "codechef",      "url": "https://www.codechef.com/users/TODO"},
+    {"label": "GeeksforGeeks", "slug": "geeksforgeeks", "url": "https://www.geeksforgeeks.org/user/TODO"},
+    {"label": "HackerRank",    "slug": "hackerrank",    "url": "https://www.hackerrank.com/profile/TODO"}
+  ],
+  "footer": "Thanks for stopping by — let's build something that scales."
+}

@@ -1,0 +1,46 @@
+<div align="center">
+
+<img src="profile/cards/01-header.svg" width="100%" alt="Ansh Kumar — GitHub profile header"/>
+
+<img src="https://komarev.com/ghpvc/?username=Anshkr&color=FF8A3D&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
+
+<img src="profile/cards/02-about.svg" width="100%" alt="About me, as a chat"/>
+
+<img src="profile/cards/03-stack.svg" width="100%" alt="Tech stack: 36 tools on three rotating rings"/>
+
+<img src="profile/cards/04a-stats.svg" width="49%" alt="GitHub stats"/>
+<img src="profile/cards/04b-languages.svg" width="49%" alt="Most used languages"/>
+
+<img src="profile/cards/05-streak.svg" width="100%" alt="Contribution streaks"/>
+
+<img src="profile/cards/06-tetris.svg" width="100%" alt="Contribution Tetris"/>
+
+<img src="profile/cards/07-activity.svg" width="100%" alt="Contribution activity, last 60 days"/>
+
+<img src="profile/cards/08-trophies.svg" width="100%" alt="Trophy cabinet"/>
+
+<img src="profile/cards/09-achievements.svg" width="100%" alt="GitHub achievements"/>
+
+<a href="https://leetcode.com/u/TODO"><img src="profile/cards/10-cp-leetcode.svg" width="24.5%" alt="LeetCode"/></a>
+<a href="https://www.codechef.com/users/TODO"><img src="profile/cards/10-cp-codechef.svg" width="24.5%" alt="CodeChef"/></a>
+<a href="https://www.geeksforgeeks.org/user/TODO"><img src="profile/cards/10-cp-geeksforgeeks.svg" width="24.5%" alt="GeeksforGeeks"/></a>
+<a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/10-cp-hackerrank.svg" width="24.5%" alt="HackerRank"/></a>
+
+<a href="https://github.com/Anshkr/Smart-Local-Talent"><img src="profile/cards/11-project-1.svg" width="49%" alt="Smart-Local-Talent"/></a>
+<a href="https://github.com/Anshkr/ChairCare"><img src="profile/cards/11-project-2.svg" width="49%" alt="ChairCare"/></a>
+<a href="https://github.com/Anshkr/Smart-City-Air-Quality"><img src="profile/cards/11-project-3.svg" width="49%" alt="Smart-City-Air-Quality"/></a>
+<a href="https://github.com/Anshkr/Recruitment-NER-Transformers"><img src="profile/cards/11-project-4.svg" width="49%" alt="Recruitment-NER-Transformers"/></a>
+
+<br/>
+
+<a href="https://github.com/Anshkr"><img src="profile/cards/12-btn-github.svg" width="13.4%" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/TODO-your-handle"><img src="profile/cards/12-btn-linkedin.svg" width="13.4%" alt="LinkedIn"/></a>
+<a href="mailto:TODO@example.com"><img src="profile/cards/12-btn-email.svg" width="13.4%" alt="Email"/></a>
+<a href="https://leetcode.com/u/TODO"><img src="profile/cards/12-btn-leetcode.svg" width="13.4%" alt="LeetCode"/></a>
+<a href="https://www.codechef.com/users/TODO"><img src="profile/cards/12-btn-codechef.svg" width="13.4%" alt="CodeChef"/></a>
+<a href="https://www.geeksforgeeks.org/user/TODO"><img src="profile/cards/12-btn-geeksforgeeks.svg" width="13.4%" alt="GeeksforGeeks"/></a>
+<a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/12-btn-hackerrank.svg" width="13.4%" alt="HackerRank"/></a>
+
+<img src="profile/cards/12-footer.svg" width="100%" alt="Thanks for stopping by — let's build something that scales."/>
+
+</div>

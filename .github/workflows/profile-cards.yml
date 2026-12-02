@@ -27,6 +27,7 @@ jobs:
       - name: Render cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MOTION: always          # ignore the OS reduce-motion setting; delete this line to respect it
         run: python profile/render.py
 
       - name: Commit changed cards

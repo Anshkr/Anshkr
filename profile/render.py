@@ -246,6 +246,17 @@ def fetch_real():
     for wk in u["cur"]["contributionCalendar"]["weeks"]:
         for d in wk["contributionDays"]:
             days[dt.date.fromisoformat(d["date"])] = d["contributionCount"]
+    try:
+        web = scrape_days()
+        merged = 0
+        for d, v in web.items():
+            if v > days.get(d, 0):
+                merged += v - days.get(d, 0); days[d] = v
+        if merged:
+            print(f"[github] merged {merged} contributions the API could not see (private) from the public heatmap", file=sys.stderr)
+            u["cur"]["restrictedContributionsCount"] = 0
+    except Exception as e:
+        print(f"[github] public heatmap merge skipped: {e}", file=sys.stderr)
     langs = {}
     for r in u["repositories"]["nodes"]:
         for e in r["languages"]["edges"]:
@@ -258,6 +269,23 @@ def fetch_real():
         stars=sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
         followers=u["followers"]["totalCount"], repos=u["repositories"]["totalCount"],
         contributed_to=u["repositoriesContributedTo"]["totalCount"], langs=langs)
+
+def scrape_days():
+    """Day counts exactly as the public profile heatmap shows them (includes private contributions when the
+    user enabled 'Private contributions'). No token needed. Returns {date: count}."""
+    def one(url):
+        h = http(url, headers={"User-Agent": "Mozilla/5.0 (profile-cards)"}).decode("utf8", "ignore")
+        ids = {m.group(2): m.group(1) for m in re.finditer(r'data-date="([\d-]+)"[^>]*?id="(contribution-day-component-[\d-]+)"', h)}
+        out = {}
+        for m in re.finditer(r'for="(contribution-day-component-[\d-]+)"[^>]*>\s*(No|\d[\d,]*) contributions?\s+on', h):
+            if m.group(1) in ids:
+                out[dt.date.fromisoformat(ids[m.group(1)])] = 0 if m.group(2) == "No" else int(m.group(2).replace(",", ""))
+        return out
+    days = {}
+    base = f"https://github.com/users/{USER}/contributions"
+    days.update(one(base))                                         # last 12 months, same as the profile page
+    return days
+
 
 def fetch_sample():
     rnd = random.Random(7)

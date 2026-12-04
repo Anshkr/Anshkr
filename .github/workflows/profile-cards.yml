@@ -26,7 +26,8 @@ jobs:
 
       - name: Render cards
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PROFILE_TOKEN = classic PAT with read:user, so private contributions are counted. Falls back to the public-only token.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           MOTION: always          # ignore the OS reduce-motion setting; delete this line to respect it
         run: python profile/render.py
 

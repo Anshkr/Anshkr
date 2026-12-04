@@ -235,7 +235,7 @@ def fetch_real():
       repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100){totalCount nodes{stargazerCount
         languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
       %s
-      cur:contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
+      cur:contributionsCollection{restrictedContributionsCount contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
     }}""" % (USER, yq)
     u = gql(q)["user"]
     days = {}
@@ -251,7 +251,7 @@ def fetch_real():
         for e in r["languages"]["edges"]:
             langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
     return dict(
-        sample=False, name=u["name"] or CFG["name"], avatar_url=u["avatarUrl"],
+        sample=False, hidden=u["cur"].get("restrictedContributionsCount", 0), name=u["name"] or CFG["name"], avatar_url=u["avatarUrl"],
         created=dt.date.fromisoformat(u["createdAt"][:10]), days=days,
         commits=sum(u[f"y{y}"]["totalCommitContributions"] for y in years),
         prs=u["pullRequests"]["totalCount"], issues=u["issues"]["totalCount"],
@@ -373,6 +373,9 @@ def load_data():
         print("[github] no GITHUB_TOKEN, using clearly labelled sample data", file=sys.stderr)
     if D is None:
         D = fetch_sample()
+    if D.get("hidden"):
+        print(f"[github] WARNING: {D['hidden']} private contributions are hidden from this token, so totals/streaks will be lower "
+              f"than your profile. Add a classic PAT with the read:user scope as the repo secret PROFILE_TOKEN.", file=sys.stderr)
     D["avatar"], D["avatar_sample"] = fetch_avatar(D.get("avatar_url"))
     D["achievements"], D["ach_sample"] = fetch_achievements()
     D["years"] = max(1, round((TODAY - D["created"]).days / 365.25))
@@ -950,13 +953,15 @@ def card_tetris(D):
     bc, br, bv, bd = busiest
     tip = f"{dstr(bd)} · {bv} contributions"
     tw_ = s.tw(tip, "b7", 13) + 26
-    tx_ = min(max(cx_(bc) + CELL / 2 - tw_ / 2, gx0), gx0 + 53 * PITCH - tw_)
+    crane_x = cx_(52) + CELL / 2                       # the trolley parks here while the tooltip is visible
+    tx_ = min(max(cx_(bc) + CELL / 2 - tw_ / 2, gx0), crane_x - 34 - tw_)
+    px_ = min(max(cx_(bc) + CELL / 2, tx_ + 16), tx_ + tw_ - 16)
     ty_ = gy0 - 70
     s.anim(keyframes("tip", [(0, "opacity:0;transform:translateY(8px)"), (61, "opacity:0;transform:translateY(8px)"), (64, "opacity:1;transform:translateY(0)"), (79, "opacity:1;transform:translateY(0)"), (82, "opacity:0;transform:translateY(8px)"), (100, "opacity:0")])
            + f".tip{{animation:tip {LOOP}s ease-out infinite both}}")
-    s.add(f'<g class="tip"><rect x="{cx_(bc) - 2:.1f}" y="{cy_(br) - 2:.1f}" width="{CELL + 4}" height="{CELL + 4}" rx="6" fill="none" stroke="{TEXT}" stroke-width="1.6"/><line x1="{cx_(bc) + CELL / 2:.1f}" y1="{ty_ + 28}" x2="{cx_(bc) + CELL / 2:.1f}" y2="{cy_(br) - 3:.1f}" stroke="{TEXT}" stroke-opacity=".5" stroke-dasharray="2 3"/>'
+    s.add(f'<g class="tip"><rect x="{cx_(bc) - 2:.1f}" y="{cy_(br) - 2:.1f}" width="{CELL + 4}" height="{CELL + 4}" rx="6" fill="none" stroke="{TEXT}" stroke-width="1.6"/><line x1="{px_:.1f}" y1="{ty_ + 28}" x2="{cx_(bc) + CELL / 2:.1f}" y2="{cy_(br) - 3:.1f}" stroke="{TEXT}" stroke-opacity=".5" stroke-dasharray="2 3"/>'
           f'<rect x="{tx_:.1f}" y="{ty_}" width="{tw_:.1f}" height="28" rx="9" fill="{TEXT}"/>'
-          f'<path d="M{cx_(bc) + CELL / 2 - 6:.1f} {ty_ + 28} l6 7 l6 -7z" fill="{TEXT}"/>' + s.T(tx_ + tw_ / 2, ty_ + 19, tip, "b7", 13, INK, "middle") + '</g>')
+          f'<path d="M{px_ - 6:.1f} {ty_ + 28} l6 7 l6 -7z" fill="{TEXT}"/>' + s.T(tx_ + tw_ / 2, ty_ + 19, tip, "b7", 13, INK, "middle") + '</g>')
     # today pulse ------------------------------------------------------------------------
     tc = max(c for (c, r) in grid); tr = max(r for (c, r) in grid if c == tc)
     pul = [(0, "opacity:0;transform:scale(1)"), (60, "opacity:0;transform:scale(1)")]

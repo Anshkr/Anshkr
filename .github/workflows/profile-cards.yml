@@ -7,9 +7,14 @@ on:
   push:
     paths:
       - "profile/**"
+      - "README.md"
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
 
 jobs:
   render:
@@ -40,5 +45,6 @@ jobs:
             echo "No card changes."
           else
             git commit -m "chore: refresh profile cards"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
           fi

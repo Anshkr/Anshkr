@@ -1,5 +1,6 @@
 <div align="center">
 
+<<<<<<< HEAD
 <img src="profile/cards/01-header.svg?v=3d27054b" width="100%" alt="Ansh Kumar — GitHub profile header"/>
 
 <img src="https://komarev.com/ghpvc/?username=Anshkr&color=FF8A3D&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
@@ -42,5 +43,49 @@
 <a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/12-btn-hackerrank.svg?v=36d1fa80" width="13.4%" alt="HackerRank"/></a>
 
 <img src="profile/cards/12-footer.svg?v=498dc683" width="100%" alt="Thanks for stopping by — let's build something that scales."/>
+=======
+<img src="profile/cards/01-header.svg?v=750bd3ea" width="100%" alt="Ansh Kumar — GitHub profile header"/>
+
+<img src="https://komarev.com/ghpvc/?username=Anshkr&color=FF8A3D&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
+
+<img src="profile/cards/02-about.svg?v=3062c64f" width="100%" alt="About me, as a chat"/>
+
+<img src="profile/cards/03-stack.svg?v=9b7170aa" width="100%" alt="Tech stack: 36 tools on three rotating rings"/>
+
+<img src="profile/cards/04a-stats.svg?v=6f3350e0" width="49%" alt="GitHub stats"/>
+<img src="profile/cards/04b-languages.svg?v=738b2628" width="49%" alt="Most used languages"/>
+
+<img src="profile/cards/05-streak.svg?v=500cc90d" width="100%" alt="Contribution streaks"/>
+
+<img src="profile/cards/06-tetris.svg?v=2e58d117" width="100%" alt="Contribution Tetris"/>
+
+<img src="profile/cards/07-activity.svg?v=6cdcbe83" width="100%" alt="Contribution activity, last 60 days"/>
+
+<img src="profile/cards/08-trophies.svg?v=dcd2b1a9" width="100%" alt="Trophy cabinet"/>
+
+<img src="profile/cards/09-achievements.svg?v=f7de4944" width="100%" alt="GitHub achievements"/>
+
+<a href="https://leetcode.com/u/TODO"><img src="profile/cards/10-cp-leetcode.svg?v=6b3286e9" width="24.5%" alt="LeetCode"/></a>
+<a href="https://www.codechef.com/users/TODO"><img src="profile/cards/10-cp-codechef.svg?v=49e4b42e" width="24.5%" alt="CodeChef"/></a>
+<a href="https://www.geeksforgeeks.org/user/TODO"><img src="profile/cards/10-cp-geeksforgeeks.svg?v=660d56cd" width="24.5%" alt="GeeksforGeeks"/></a>
+<a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/10-cp-hackerrank.svg?v=1c275c0c" width="24.5%" alt="HackerRank"/></a>
+
+<a href="https://github.com/Anshkr/Smart-Local-Talent"><img src="profile/cards/11-project-1.svg?v=3cc491ed" width="49%" alt="Smart-Local-Talent"/></a>
+<a href="https://github.com/Anshkr/ChairCare"><img src="profile/cards/11-project-2.svg?v=a7b0dbe7" width="49%" alt="ChairCare"/></a>
+<a href="https://github.com/Anshkr/Smart-City-Air-Quality"><img src="profile/cards/11-project-3.svg?v=bf42c3e9" width="49%" alt="Smart-City-Air-Quality"/></a>
+<a href="https://github.com/Anshkr/Recruitment-NER-Transformers"><img src="profile/cards/11-project-4.svg?v=25dd0c75" width="49%" alt="Recruitment-NER-Transformers"/></a>
+
+<br/>
+
+<a href="https://github.com/Anshkr"><img src="profile/cards/12-btn-github.svg?v=d2b018b1" width="13.4%" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/TODO-your-handle"><img src="profile/cards/12-btn-linkedin.svg?v=0a29c510" width="13.4%" alt="LinkedIn"/></a>
+<a href="mailto:TODO@example.com"><img src="profile/cards/12-btn-email.svg?v=f58091e7" width="13.4%" alt="Email"/></a>
+<a href="https://leetcode.com/u/TODO"><img src="profile/cards/12-btn-leetcode.svg?v=9db5e9a0" width="13.4%" alt="LeetCode"/></a>
+<a href="https://www.codechef.com/users/TODO"><img src="profile/cards/12-btn-codechef.svg?v=ac1e3e80" width="13.4%" alt="CodeChef"/></a>
+<a href="https://www.geeksforgeeks.org/user/TODO"><img src="profile/cards/12-btn-geeksforgeeks.svg?v=d6ed6c3c" width="13.4%" alt="GeeksforGeeks"/></a>
+<a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/12-btn-hackerrank.svg?v=ea12bad0" width="13.4%" alt="HackerRank"/></a>
+
+<img src="profile/cards/12-footer.svg?v=de5b399a" width="100%" alt="Thanks for stopping by — let's build something that scales."/>
+>>>>>>> a0a1b4ebc71866aea8494539603c3414b31fccef
 
 </div>

@@ -1,6 +1,5 @@
 <div align="center">
 
-<<<<<<< HEAD
 <img src="profile/cards/01-header.svg?v=8f4bd599" width="100%" alt="Ansh Kumar — GitHub profile header"/>
 
 <img src="https://komarev.com/ghpvc/?username=Anshkr&color=FF8A3D&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
@@ -179,8 +178,6 @@
 <a href="https://www.hackerrank.com/profile/TODO"><img src="profile/cards/12-btn-hackerrank.svg?v=7fbc84ac" width="13.4%" alt="HackerRank"/></a>
 
 <img src="profile/cards/12-footer.svg?v=ddf90e9d" width="100%" alt="Thanks for stopping by — let's build something that scales."/>
->>>>>>> a0a1b4ebc71866aea8494539603c3414b31fccef
 
 </div>
->>>>>>> 2539b294eab1611063fcecd0afacdc6418e2737b
->>>>>>> 8740376f4373576abee24fe4aa8ed0f1ee03d8ff
+
